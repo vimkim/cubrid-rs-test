@@ -1,0 +1,14 @@
+services:
+  cubrid:
+    image: cubrid/cubrid:11.2
+    ports:
+      - "33000:33000"
+      - "8001:8001"
+    environment:
+      CUBRID_DB: demodb
+    healthcheck:
+      test: ["CMD-SHELL", "csql -u dba demodb -c 'SELECT 1;' 2>/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s

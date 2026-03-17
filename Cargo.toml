@@ -1,0 +1,8 @@
+[package]
+name = "cubrid-rs-test"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cubrid-client = { git = "https://github.com/cubrid-labs/cubrid-rs.git" }
+cubrid-protocol = { git = "https://github.com/cubrid-labs/cubrid-rs.git" }
